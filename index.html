@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BTC Futures Trading | GitHub Style</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --github-black: #0d1117;
+            --github-gray: #161b22;
+            --github-border: #30363d;
+            --github-text: #c9d1d9;
+            --github-blue: #58a6ff;
+            --green: #3fb950;
+            --red: #f85149;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+        }
+        
+        body {
+            background-color: var(--github-black);
+            color: var(--github-text);
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header Styles */
+        header {
+            background-color: var(--github-gray);
+            border-bottom: 1px solid var(--github-border);
+            padding: 12px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .logo img {
+            width: 40px;
+            height: 40px;
+        }
+        
+        .logo h1 {
+            font-size: 20px;
+            font-weight: 600;
+            color: white;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 20px;
+        }
+        
+        nav a {
+            color: var(--github-text);
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        nav a:hover {
+            color: var(--github-blue);
+        }
+        
+        .auth-buttons {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .btn {
+            padding: 8px 16px;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+        }
+        
+        .btn-outline {
+            border: 1px solid var(--github-border);
+            color: var(--github-text);
+            background: transparent;
+        }
+        
+        .btn-outline:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+        
+        .btn-primary {
+            background-color: var(--green);
+            color: white;
+            border: none;
+        }
+        
+        .btn-primary:hover {
+            background-color: #2ea043;
+        }
+        
+        /* Hero Section */
+        .hero {
+            padding: 80px 0;
+            text-align: center;
+            background: linear-gradient(to bottom, var(--github-gray), var(--github-black));
+            border-bottom: 1px solid var(--github-border);
+        }
+        
+        .hero h2 {
+            font-size: 48px;
+            margin-bottom: 20px;
+            color: white;
+        }
+        
+        .hero p {
+            font-size: 20px;
+            max-width: 800px;
+            margin: 0 auto 30px;
+            color: var(--github-text);
+        }
+        
+        /* Features Section */
+        .features {
+            padding: 80px 0;
+            border-bottom: 1px solid var(--github-border);
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+            font-size: 32px;
+            color: white;
+        }
+        
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .feature-card {
+            background-color: var(--github-gray);
+            border: 1px solid var(--github-border);
+            border-radius: 6px;
+            padding: 24px;
+            transition: transform 0.3s;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .feature-icon {
+            font-size: 40px;
+            margin-bottom: 20px;
+            color: var(--github-blue);
+        }
+        
+        .feature-card h3 {
+            font-size: 20px;
+            margin-bottom: 12px;
+            color: white;
+        }
+        
+        /* Deposit Section */
+        .deposit {
+            padding: 80px 0;
+            border-bottom: 1px solid var(--github-border);
+        }
+        
+        .deposit-box {
+            background-color: var(--github-gray);
+            border: 1px solid var(--github-border);
+            border-radius: 6px;
+            padding: 30px;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .deposit-address {
+            background-color: var(--github-black);
+            padding: 15px;
+            border-radius: 6px;
+            margin: 20px 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border: 1px solid var(--github-border);
+        }
+        
+        .address-text {
+            font-family: monospace;
+            font-size: 14px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        
+        .copy-btn {
+            background-color: var(--github-blue);
+            color: white;
+            border: none;
+            padding: 6px 12px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 12px;
+        }
+        
+        .copy-btn:hover {
+            background-color: #4a93e6;
+        }
+        
+        .qr-code {
+            text-align: center;
+            margin: 30px 0;
+        }
+        
+        .qr-code img {
+            max-width: 200px;
+            border: 1px solid var(--github-border);
+            border-radius: 6px;
+        }
+        
+        /* Footer */
+        footer {
+            padding: 40px 0;
+            background-color: var(--github-gray);
+            border-top: 1px solid var(--github-border);
+        }
+        
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 30px;
+        }
+        
+        .footer-logo {
+            flex: 1;
+            min-width: 250px;
+        }
+        
+        .footer-logo p {
+            margin-top: 15px;
+            color: var(--github-text);
+        }
+        
+        .footer-links {
+            flex: 1;
+            min-width: 200px;
+        }
+        
+        .footer-links h4 {
+            color: white;
+            margin-bottom: 15px;
+            font-size: 16px;
+        }
+        
+        .footer-links ul {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-links a {
+            color: var(--github-text);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-links a:hover {
+            color: var(--github-blue);
+        }
+        
+        .copyright {
+            text-align: center;
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid var(--github-border);
+            color: var(--github-text);
+            font-size: 14px;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            nav ul {
+                gap: 10px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .hero h2 {
+                font-size: 32px;
+            }
+            
+            .hero p {
+                font-size: 16px;
+            }
+            
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fab fa-bitcoin fa-2x" style="color: #F2A900;"></i>
+                    <h1>BTC Futures Trading</h1>
+                </div>
+                <nav>
+                    <ul>
+                        <li><a href="#">Beranda</a></li>
+                        <li><a href="#">Trading</a></li>
+                        <li><a href="#">Fitur</a></li>
+                        <li><a href="#">Harga</a></li>
+                        <li><a href="#">Dukungan</a></li>
+                    </ul>
+                </nav>
+                <div class="auth-buttons">
+                    <a href="#" class="btn btn-outline">Masuk</a>
+                    <a href="#" class="btn btn-primary">Daftar</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h2>Trading Futures BTC Profesional</h2>
+            <p>Platform trading futures Bitcoin terdepan dengan eksekusi cepat, likuiditas tinggi, dan keamanan terbaik untuk trader serius.</p>
+            <a href="#" class="btn btn-primary">Mulai Trading Sekarang</a>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features">
+        <div class="container">
+            <h2 class="section-title">Fitur Unggulan</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h3>Analisis Canggih</h3>
+                    <p>Akses ke alat analisis teknikal profesional dan data pasar real-time untuk membuat keputusan trading yang tepat.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3>Keamanan Tingkat Institutional</h3>
+                    <p>Dana Anda diamankan dengan teknologi cold storage multi-signature dan protokol keamanan terbaik di industri.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-bolt"></i>
+                    </div>
+                    <h3>Eksekusi Super Cepat</h3>
+                    <p>Eksekusi order dalam milidetik dengan spread ketat dan slippage minimal bahkan pada volume besar.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Deposit Section -->
+    <section class="deposit">
+        <div class="container">
+            <h2 class="section-title">Deposit BTC (Arbitrum One)</h2>
+            <div class="deposit-box">
+                <p>Untuk melakukan deposit, kirim BTC ke alamat berikut:</p>
+                <div class="deposit-address">
+                    <span class="address-text" id="deposit-address">0x0dc6ae5d05cd467fbef77cca8d52cde72939313d</span>
+                    <button class="copy-btn" onclick="copyAddress()">
+                        <i class="fas fa-copy"></i> Salin
+                    </button>
+                </div>
+                <p class="warning-text"><strong>Peringatan:</strong> Hanya kirim BTC ke alamat ini. Mengirim aset lain dapat mengakibatkan kerugian permanen.</p>
+                
+                <div class="qr-code">
+                    <img src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=0x0dc6ae5d05cd467fbef77cca8d52cde72939313d" alt="QR Code Deposit">
+                    <p>Scan QR code untuk deposit</p>
+                </div>
+                
+                <div class="deposit-info">
+                    <h3>Informasi Deposit:</h3>
+                    <ul>
+                        <li>Jaringan: <strong>Arbitrum One</strong></li>
+                        <li>Minimum deposit: <strong>0.001 BTC</strong></li>
+                        <li>Konfirmasi required: <strong>3 blok</strong></li>
+                        <li>Biaya jaringan: <strong>Tergantung kondisi jaringan</strong></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <div class="logo">
+                        <i class="fab fa-bitcoin fa-2x" style="color: #F2A900;"></i>
+                        <h1>BTC Futures Trading</h1>
+                    </div>
+                    <p>Platform trading futures Bitcoin terdepan untuk trader profesional dan institutional.</p>
+                </div>
+                
+                <div class="footer-links">
+                    <h4>Tautan Cepat</h4>
+                    <ul>
+                        <li><a href="#">Pasar</a></li>
+                        <li><a href="#">Trading</a></li>
+                        <li><a href="#">Futures</a></li>
+                        <li><a href="#">Earn</a></li>
+                        <li><a href="#">NFT</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-links">
+                    <h4>Layanan</h4>
+                    <ul>
+                        <li><a href="#">Download</a></li>
+                        <li><a href="#">Pusat Bantuan</a></li>
+                        <li><a href="#">VIP Services</a></li>
+                        <li><a href="#">Daftar Pasangan</a></li>
+                        <li><a href="#">Status Sistem</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-links">
+                    <h4>Informasi</h4>
+                    <ul>
+                        <li><a href="#">Tentang Kami</a></li>
+                        <li><a href="#">Karir</a></li>
+                        <li><a href="#">Blog</a></li>
+                        <li><a href="#">Kebijakan Privasi</a></li>
+                        <li><a href="#">Syarat & Ketentuan</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2023 BTC Futures Trading. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Fungsi untuk menyalin alamat deposit
+        function copyAddress() {
+            const address = document.getElementById('deposit-address');
+            const textArea = document.createElement('textarea');
+            textArea.value = address.textContent;
+            document.body.appendChild(textArea);
+            textArea.select();
+            document.execCommand('copy');
+            document.body.removeChild(textArea);
+            
+            // Ubah teks tombol sementara
+            const button = event.currentTarget;
+            const originalText = button.innerHTML;
+            button.innerHTML = '<i class="fas fa-check"></i> Tersalin!';
+            
+            setTimeout(() => {
+                button.innerHTML = originalText;
+            }, 2000);
+        }
+        
+        // Animasi scroll halus untuk tautan navigasi
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    targetElement.scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
